@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Flor de Seda - Sistema</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #e8dfd6;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* CARD */
+.card {
+  background: #cbb39b;
+  padding: 30px;
+  border-radius: 20px;
+  width: 300px;
+  box-shadow: 0px 10px 25px rgba(0,0,0,0.2);
+  text-align: center;
+}
+
+h1 {
+  font-family: cursive;
+  margin-bottom: 5px;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 15px;
+  border: none;
+}
+
+button {
+  margin-top: 10px;
+  padding: 10px;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+  background: #b79c83;
+}
+
+.link {
+  display: block;
+  margin-top: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #333;
+  text-decoration: underline;
+}
+
+/* esconder telas */
+.hidden {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="login" class="card">
+  <h1>Flor de seda</h1>
+  <p>Login</p>
+
+  <input id="loginUser" placeholder="Usuário ou Email">
+  <input id="loginPass" type="password" placeholder="Senha">
+
+  <button onclick="login()">Entrar</button>
+
+  <span class="link" onclick="show('register')">Criar conta</span>
+  <span class="link" onclick="show('recover')">Recuperar senha</span>
+</div>
+
+<!-- CADASTRO -->
+<div id="register" class="card hidden">
+  <h1>Criar Conta</h1>
+
+  <input id="name" placeholder="Nome">
+  <input id="email" placeholder="Email">
+  <input id="password" type="password" placeholder="Senha">
+
+  <input id="question" placeholder="Pergunta secreta">
+  <input id="answer" placeholder="Resposta secreta">
+
+  <button onclick="register()">Cadastrar</button>
+
+  <span class="link" onclick="show('login')">Voltar</span>
+</div>
+
+<!-- RECUPERAR SENHA -->
+<div id="recover" class="card hidden">
+  <h1>Recuperar Senha</h1>
+
+  <input id="recoverEmail" placeholder="Email">
+  <input id="recoverAnswer" placeholder="Resposta secreta">
+
+  <button onclick="recover()">Recuperar</button>
+
+  <span class="link" onclick="show('login')">Voltar</span>
+</div>
+
+<!-- AREA SECRETA -->
+<div id="secret" class="card hidden">
+  <h1>Área Secreta 🔒</h1>
+  <p>Login realizado com sucesso!</p>
+
+  <button onclick="logout()">Sair</button>
+</div>
+
+<script>
+// "BANCO DE DADOS"
+let users = [];
+
+// trocar tela
+function show(screen) {
+  document.querySelectorAll('.card').forEach(c => c.classList.add('hidden'));
+  document.getElementById(screen).classList.remove('hidden');
+}
+
+// CADASTRO
+function register() {
+  const user = {
+    name: name.value,
+    email: email.value,
+    password: password.value,
+    question: question.value,
+    answer: answer.value
+  };
+
+  users.push(user);
+  alert("Conta criada com sucesso!");
+  show('login');
+}
+
+// LOGIN
+function login() {
+  const user = users.find(u =>
+    (u.email === loginUser.value || u.name === loginUser.value)
+    && u.password === loginPass.value
+  );
+
+  if (user) {
+    show('secret');
+  } else {
+    alert("Usuário ou senha incorretos");
+  }
+}
+
+// RECUPERAR SENHA
+function recover() {
+  const user = users.find(u => u.email === recoverEmail.value);
+
+  if (!user) {
+    alert("Usuário não encontrado");
+    return;
+  }
+
+  if (user.answer === recoverAnswer.value) {
+    alert("Sua senha é: " + user.password);
+    show('login');
+  } else {
+    alert("Resposta secreta incorreta");
+  }
+}
+
+// LOGOUT
+function logout() {
+  show('login');
+}
+</script>
+
+</body>
+</html>
